@@ -2,8 +2,10 @@
 using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
+using System.Windows.Media.Imaging;
 using System.Windows.Media.Media3D;
 using System.Windows.Shapes;
 
@@ -13,6 +15,7 @@ internal static class Program
 {
     private static Scene _scene;
     private static TranslateTransform3D _standeeTrans;
+    private static CellZoomView _zoom;
     
     [STAThread]
     internal static void Main(string[] args)
@@ -26,9 +29,6 @@ internal static class Program
                 stack.Children.Add(MakeDebugButton("Reload", () => main.Content = ConstructMainElement()));
                 stack.Children.Add(MakeCamRotButton(Scene.Default));
                 stack.Children.Add(MakeCamRotButton(Scene.Below));
-                stack.Children.Add(MakeCamRotButton(Scene.PlaneDown));
-                stack.Children.Add(MakeCamRotButton(Scene.PlaneEast));
-                stack.Children.Add(MakeCamRotButton(Scene.PlaneNorth));
                 stack.Children.Add(MakeCamRotButton(Scene.PartyTurn));
                 stack.Children.Add(MakeCamRotButton(Scene.EnemyTurn));
                 stack.Children.Add(MakeDebugButton("AnimateRandom", () =>
@@ -39,6 +39,16 @@ internal static class Program
                     _standeeTrans.BeginAnimation(TranslateTransform3D.OffsetYProperty,
                         new DoubleAnimation(Random.Shared.NextDouble() * 2 - 1, d));
                 }));
+                stack.Children.Add(MakeDebugButton("WalkForward", () => _zoom.AnimateShift(Direction.Forward)));
+                stack.Children.Add(MakeDebugButton("WalkRight", () => _zoom.AnimateShift(Direction.Right)));
+                stack.Children.Add(MakeDebugButton("WalkBackward", () => _zoom.AnimateShift(Direction.Backward)));
+                stack.Children.Add(MakeDebugButton("WalkLeft", () => _zoom.AnimateShift(Direction.Left)));
+                stack.Children.Add(MakeDebugButton("0x0d0", () => _zoom.AnimateShift(0,0,0)));
+                stack.Children.Add(MakeDebugButton("0x0d90", () => _zoom.AnimateShift(0,0,90)));
+                stack.Children.Add(MakeDebugButton("0x0d180", () => _zoom.AnimateShift(0,0,180)));
+                stack.Children.Add(MakeDebugButton("0x0d270", () => _zoom.AnimateShift(0,0,270)));
+                stack.Children.Add(MakeDebugButton("0x0d360", () => _zoom.AnimateShift(0,0,360)));
+                stack.Children.Add(MakeDebugButton("0x0d-90", () => _zoom.AnimateShift(0,0,-90)));
                 DockPanel.SetDock(stack, Dock.Right);
             }
             root.Children.Add(stack);
@@ -74,10 +84,46 @@ internal static class Program
 
     internal static object ConstructMainElement()
     {
-        _scene = new Scene { Floor = MakePlaneContent() };
-        _scene.Children.Add(new ModelVisual3D{ Content = new AmbientLight(Colors.White) });
-        var id = _scene.AddStandee((MakePlaneContent(), new Size(0.2, 0.2)), (MakePlaneContent(), new Size(0.2, 0.35)));
-        var standee = _scene.GetStandee(id)!;
+        _scene = new Scene();
+        {
+            _zoom = new CellZoomView();
+            {
+                _zoom.Columns = 4;
+                _zoom.Rows = 5;
+                _zoom.Column = 2;
+                _zoom.Row = 2;
+                _zoom.CellSize = 256;
+                var grid = new UniformGrid();
+                {
+                    grid.Columns = 4;
+                    grid.Rows = 5;
+                    grid.Width = 4 * 256;
+                    grid.Height = 5 * 256;
+                    //grid.RenderTransform = _zoom.RotTrans;
+                    for (var i = 0; i < 5; i++)
+                    {
+                        for (var j = 0; j < 4; j++)
+                        {
+                            var b = new Button { Content = $"Cell {j}x{i}" };
+                            var j1 = j;
+                            var i1 = i;
+                            b.Click += (_, _) => Console.WriteLine($"Clicked {j1}x{i1}");
+                            b.Background =
+                                new ImageBrush(new BitmapImage(new Uri(@"C:\Users\decke\OneDrive\Bilder\debug_texture.png")));
+                            grid.Children.Add(b);
+                        }
+                    }
+                }
+                _zoom.Child = grid;
+            }
+            _scene.Floor = new Decorator
+            {
+                Child = _zoom,
+                ClipToBounds = true
+            };
+            _scene.Children.Add(new ModelVisual3D { Content = new AmbientLight(Colors.White) });
+        }
+        _scene.AddStandee((MakePlaneContent(), new Size(0.2, 0.2)), (MakePlaneContent(), new Size(0.2, 0.35)), out var standee);
         _standeeTrans = new TranslateTransform3D();
         standee.Transform = _standeeTrans;
         return _scene;
