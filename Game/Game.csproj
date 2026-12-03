@@ -12,4 +12,8 @@
       <Folder Include="Bindings\" />
     </ItemGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\Engine\Engine.csproj" />
+    </ItemGroup>
+
 </Project>
