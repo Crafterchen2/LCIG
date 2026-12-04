@@ -9,8 +9,8 @@ internal class GameApp : Application
     
     internal GameApp()
     {
-        GameState.StageChanged += StageChanged; // Register before setting to avoid missing changes
-        GameState.CurrentStage = GameState.Stage.Booting;
+        GameState.CurrentStage.Changed += StageChanged; // Register before setting to avoid missing changes
+        GameState.CurrentStage.Value = GameState.Stage.Booting;
         MainWindow = _gameWindow;
         ShutdownMode = ShutdownMode.OnMainWindowClose;
     }
@@ -18,7 +18,7 @@ internal class GameApp : Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
-        GameState.CurrentStage = GameState.Stage.Setup;
+        GameState.CurrentStage.Value = GameState.Stage.Setup;
         _gameWindow.Show();
     }
 
@@ -38,6 +38,6 @@ internal class GameApp : Application
     protected override void OnExit(ExitEventArgs e)
     {
         base.OnExit(e);
-        GameState.CurrentStage = GameState.Stage.Off;
+        GameState.CurrentStage.Value = GameState.Stage.Off;
     }
 }

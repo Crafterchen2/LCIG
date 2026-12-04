@@ -93,7 +93,7 @@ internal class SetupWindow : Window
     private void ProceedToMainMenu(object sender, RoutedEventArgs e)
     {
         Close();
-        GameState.CurrentStage = GameState.Stage.MainMenu;
+        GameState.CurrentStage.Value = GameState.Stage.MainMenu;
     }
 
     protected override void OnClosed(EventArgs e)

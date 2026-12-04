@@ -9,7 +9,7 @@ internal class GameWindow : Window
     internal GameWindow()
     {
         Title = "Game"; // TODO(flavor): Think of name for game
-        GameState.StageChanged += StageChanged;
+        GameState.CurrentStage.Changed += StageChanged;
     }
 
     private void StageChanged(GameState.Stage oldStage, GameState.Stage newStage)

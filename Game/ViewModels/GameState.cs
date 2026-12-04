@@ -1,20 +1,10 @@
-﻿namespace Game.ViewModels;
+﻿using Engine;
+
+namespace Game.ViewModels;
 
 internal static class GameState
 {
-    internal delegate void StageChangedDelegate(Stage oldStage, Stage newStage);
-    internal static event StageChangedDelegate? StageChanged;
-    internal static Stage CurrentStage
-    {
-        get;
-        set
-        {
-            if (field == value) return;
-            var old = field;
-            field = value;
-            StageChanged?.Invoke(old, field);
-        }
-    }
+    internal static readonly ObservedProperty<Stage> CurrentStage = new(Stage.PreBoot);
 
     internal static string? CrashMsg
     {
@@ -22,7 +12,7 @@ internal static class GameState
         set
         {
             field = value;
-            if (field is not null) CurrentStage = Stage.Crash;
+            if (field is not null) CurrentStage.Value = Stage.Crash;
         }
     }
 
