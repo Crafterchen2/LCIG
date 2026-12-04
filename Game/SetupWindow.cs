@@ -1,15 +1,18 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using Game.Controls;
 using Game.ViewModels;
 
 namespace Game;
 
 internal class SetupWindow : Window
 {
+    internal static SetupWindow? Window { get; private set; }
+
     internal bool IsClosed { get; private set; }
-    
-    internal SetupWindow()
+
+    private SetupWindow()
     {
         Title = "Setup";
         ResizeMode = ResizeMode.NoResize;
@@ -40,21 +43,8 @@ internal class SetupWindow : Window
                 r3.Orientation = Orientation.Horizontal;
                 r3.HorizontalAlignment = HorizontalAlignment.Right;
                 r3.Margin = new Thickness(5);
-                var rs1 = new Button();
-                {
-                    rs1.Margin = new Thickness(0, 0, 2, 0);
-                    rs1.IsCancel = true;
-                    rs1.IsDefault = true; // When accidentally pressing ENTER, don't start the game.
-                    rs1.Content = "Cancel";
-                    rs1.Click += (_, _) => Close();
-                }
-                r3.Children.Add(rs1);
-                var rs2 = new Button();
-                {
-                    rs2.Content = "Proceed to Main Menu";
-                    rs2.Click += ProceedToMainMenu;
-                }
-                r3.Children.Add(rs2);
+                BuildButtons(r3);
+                GameState.CurrentStage.Changed += (_, _) => BuildButtons(r3);
                 DockPanel.SetDock(r3, Dock.Bottom);
             }
             root.Children.Add(r3);
@@ -68,8 +58,8 @@ internal class SetupWindow : Window
                 r4.Items.Add(rt1);
                 var rt2 = new TabItem();
                 {
-                    rt2.Header = "Game";
-                    rt2.Content = "This is the spot for game settings. Make a new UserControl!";
+                    rt2.Header = "Game Settings";
+                    rt2.Content = new Settings();
                 }
                 r4.Items.Add(rt2);
                 var rt3 = new TabItem();
@@ -81,7 +71,8 @@ internal class SetupWindow : Window
                 var rt4 = new TabItem();
                 {
                     rt4.Header = "Credits & Licenses";
-                    rt4.Content = "This is the spot for credits and disclosure of other licenses (if needed). Make a new UserControl!";
+                    rt4.Content =
+                        "This is the spot for credits and disclosure of other licenses (if needed). Make a new UserControl!";
                 }
                 r4.Items.Add(rt4);
             }
@@ -90,10 +81,70 @@ internal class SetupWindow : Window
         Content = root;
     }
 
+    private void BuildButtons(StackPanel panel)
+    {
+        panel.Children.Clear();
+        var rs1 = new Button();
+        {
+            rs1.IsCancel = true;
+            rs1.IsDefault = true; // When accidentally pressing ENTER, don't start the game.
+            rs1.Content = "Close";
+            rs1.Click += (_, _) => Close();
+        }
+        panel.Children.Add(rs1);
+        switch (GameState.CurrentStage.Value)
+        {
+            case GameState.Stage.Setup:
+                var rs2 = new Button();
+                {
+                    rs2.Margin = new Thickness(3, 0, 3, 0);
+                    rs2.Content = "Proceed to Main Menu";
+                    rs2.Click += ProceedToMainMenu;
+                }
+                panel.Children.Add(rs2);
+                var rs3 = new Button();
+                {
+                    rs3.Content = "Proceed to Main Menu and Close";
+                    rs3.Click += CloseAndProceedToMainMenu;
+                }
+                panel.Children.Add(rs3);
+            break;
+            case GameState.Stage.MainMenu:
+                var rs4 = new Button();
+                {
+                    rs4.Margin = new Thickness(3, 0, 0, 0);
+                    rs4.Content = "Return to Setup";
+                    rs4.Click += ReturnToSetup;
+                }
+                panel.Children.Add(rs4);
+            break;
+        }
+    }
+
+    private void ReturnToSetup(object sender, RoutedEventArgs e)
+    {
+        GameState.CurrentStage.Value = GameState.Stage.Setup;
+    }
+
     private void ProceedToMainMenu(object sender, RoutedEventArgs e)
     {
-        Close();
         GameState.CurrentStage.Value = GameState.Stage.MainMenu;
+    }
+
+    private void CloseAndProceedToMainMenu(object sender, RoutedEventArgs e)
+    {
+        Close();
+        ProceedToMainMenu(sender, e);
+    }
+
+    internal static void ShowWindow()
+    {
+        if (Window is null or { IsClosed: true })
+        {
+            Window = new SetupWindow();
+        }
+
+        Window.Show();
     }
 
     protected override void OnClosed(EventArgs e)

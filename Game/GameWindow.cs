@@ -9,7 +9,9 @@ internal class GameWindow : Window
     internal GameWindow()
     {
         Title = "Game"; // TODO(flavor): Think of name for game
+        SetFullscreen(SetupConfig.Fullscreen);
         GameState.CurrentStage.Changed += StageChanged;
+        SetupConfig.Fullscreen.Changed += (_, newValue) => SetFullscreen(newValue);
     }
 
     private void StageChanged(GameState.Stage oldStage, GameState.Stage newStage)
@@ -36,5 +38,23 @@ internal class GameWindow : Window
                 Content = null;
             break;
         }
+    }
+
+    private void SetFullscreen(bool fullscreen)
+    {
+        if (fullscreen)
+        {
+            WindowStyle = WindowStyle.None;
+            ResizeMode = ResizeMode.NoResize;
+            WindowState = WindowState.Maximized;
+        }
+        else
+        {
+            WindowStyle = WindowStyle.SingleBorderWindow;
+            ResizeMode = ResizeMode.CanResize;
+            WindowState = WindowState.Normal;
+        }
+
+        Focus();
     }
 }

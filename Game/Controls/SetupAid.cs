@@ -6,8 +6,6 @@ namespace Game.Controls;
 
 public class SetupAid : UserControl
 {
-    private SetupWindow? _setupWindow;
-    
     public SetupAid()
     {
         var root = new Grid();
@@ -38,11 +36,7 @@ public class SetupAid : UserControl
 
     private void ShowSetup(object sender, RoutedEventArgs e)
     {
-        if (_setupWindow is null or {IsClosed: true})
-        {
-            _setupWindow = new SetupWindow();
-        }
-        _setupWindow.Show();
-        _setupWindow.Focus();
+        SetupWindow.ShowWindow();
+        SetupWindow.Window?.Focus();
     }
 }

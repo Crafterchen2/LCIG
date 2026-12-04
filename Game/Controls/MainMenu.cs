@@ -60,7 +60,7 @@ public class MainMenu : UserControl
 
     private void ReturnToSetup(object sender, RoutedEventArgs e)
     {
-        GameState.CurrentStage.Value = GameState.Stage.Setup;
+        SetupWindow.ShowWindow();
     }
 
     private void StartGame(object sender, RoutedEventArgs e)
