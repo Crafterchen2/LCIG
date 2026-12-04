@@ -14,13 +14,27 @@ internal class GameWindow : Window
 
     private void StageChanged(GameState.Stage oldStage, GameState.Stage newStage)
     {
-        Content = newStage switch
+        switch (newStage)
         {
-            GameState.Stage.Setup => new SetupAid(),
-            GameState.Stage.MainMenu => new MainMenu(),
-            GameState.Stage.Intro => "Intro here",
-            GameState.Stage.Maze or GameState.Stage.Boss => "Actual Gameplay here",
-            _ => null
-        };
+            case GameState.Stage.Setup:
+                Content = new SetupAid();
+            break;
+            case GameState.Stage.MainMenu:
+                Content = new MainMenu();
+            break;
+            case GameState.Stage.Intro:
+                Content = "Intro here";
+            break;
+            case GameState.Stage.Maze or GameState.Stage.Boss:
+                Content = "Actual Gameplay here";
+            break;
+            case GameState.Stage.Shutdown:
+                GameState.CurrentStage.Changed -= StageChanged;
+                Close();
+            break;
+            default:
+                Content = null;
+            break;
+        }
     }
 }

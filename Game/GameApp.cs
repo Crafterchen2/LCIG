@@ -32,13 +32,11 @@ internal class GameApp : Application
             icon: MessageBoxImage.Error,
             button: MessageBoxButton.OK
         );
-        GameState.CurrentStage = GameState.Stage.Shutdown;
         Shutdown(-1);
     }
 
     protected override void OnExit(ExitEventArgs e)
     {
-        GameState.CurrentStage = GameState.Stage.Shutdown;
         base.OnExit(e);
         GameState.CurrentStage = GameState.Stage.Off;
     }
