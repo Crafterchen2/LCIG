@@ -18,6 +18,8 @@ public class ObservedProperty<T>(T initial)
         }
     } = initial;
 
+    public static implicit operator T(ObservedProperty<T> obs) => obs.Value;
+
     public override string ToString()
     {
         return $"{nameof(ObservedProperty<>)} {{ {nameof(Value)} = {Value} }}";
