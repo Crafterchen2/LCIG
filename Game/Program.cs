@@ -3,7 +3,7 @@
 internal class Program
 {
     [STAThread]
-    static void Main(string[] args)
+    public static void Main(string[] args)
     {
         new GameApp().Run();
     }

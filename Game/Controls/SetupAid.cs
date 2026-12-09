@@ -4,7 +4,7 @@ using System.Windows.Media;
 
 namespace Game.Controls;
 
-public class SetupAid : UserControl
+internal class SetupAid : UserControl
 {
     public SetupAid()
     {

@@ -8,9 +8,9 @@ namespace Game;
 
 internal class SetupWindow : Window
 {
-    internal static SetupWindow? Window { get; private set; }
+    public static SetupWindow? Window { get; private set; }
 
-    internal bool IsClosed { get; private set; }
+    public bool IsClosed { get; private set; }
 
     private SetupWindow()
     {
@@ -137,7 +137,7 @@ internal class SetupWindow : Window
         ProceedToMainMenu(sender, e);
     }
 
-    internal static void ShowWindow()
+    public static void ShowWindow()
     {
         if (Window is null or { IsClosed: true })
         {

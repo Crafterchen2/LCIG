@@ -7,7 +7,7 @@ internal class GameApp : Application
 {
     private readonly GameWindow _gameWindow = new();
     
-    internal GameApp()
+    public GameApp()
     {
         GameState.CurrentStage.Changed += StageChanged; // Register before setting to avoid missing changes
         GameState.CurrentStage.Value = GameState.Stage.Booting;

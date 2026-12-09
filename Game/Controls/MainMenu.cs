@@ -6,7 +6,7 @@ using Game.ViewModels;
 
 namespace Game.Controls;
 
-public class MainMenu : UserControl
+internal class MainMenu : UserControl
 {
     public MainMenu()
     {

@@ -5,7 +5,7 @@ namespace Game.Controls;
 
 internal class Settings : UserControl
 {
-    internal Settings()
+    public Settings()
     {
         var root = new StackPanel();
         {

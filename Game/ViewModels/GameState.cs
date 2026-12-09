@@ -4,9 +4,9 @@ namespace Game.ViewModels;
 
 internal static class GameState
 {
-    internal static readonly ObservedProperty<Stage> CurrentStage = new(Stage.PreBoot);
+    public static readonly ObservedProperty<Stage> CurrentStage = new(Stage.PreBoot);
 
-    internal static string? CrashMsg
+    public static string? CrashMsg
     {
         get;
         set
@@ -16,12 +16,12 @@ internal static class GameState
         }
     }
 
-    internal static void SubmitException(Exception ex)
+    public static void SubmitException(Exception ex)
     {
         CrashMsg = $"Uncaught Exception: {ex.Message}\n{ex.StackTrace}";
     }
     
-    internal enum Stage
+    public enum Stage
     {
         PreBoot = 0,
         Booting,
@@ -42,7 +42,7 @@ internal static class GameState
         /// State Machine. Represents the different stages of the entire Application.
         /// </summary>
         /// <returns>The next stage.</returns>
-        internal Stage Next() => s switch
+        public Stage Next() => s switch
         {
             Stage.PreBoot => Stage.Booting,
             Stage.Booting => Stage.Setup,

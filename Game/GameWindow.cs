@@ -6,7 +6,7 @@ namespace Game;
 
 internal class GameWindow : Window
 {
-    internal GameWindow()
+    public GameWindow()
     {
         Title = "Game"; // TODO(flavor): Think of name for game
         SetFullscreen(SetupConfig.Fullscreen);
