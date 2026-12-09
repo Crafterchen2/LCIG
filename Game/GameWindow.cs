@@ -27,7 +27,7 @@ internal class GameWindow : Window
             case GameState.Stage.Intro:
                 Content = "Intro here";
             break;
-            case GameState.Stage.Maze or GameState.Stage.Boss:
+            case GameState.Stage.Maze:
                 Content = "Actual Gameplay here";
             break;
             case GameState.Stage.Shutdown:
