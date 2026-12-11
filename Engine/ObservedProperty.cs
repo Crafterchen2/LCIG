@@ -18,10 +18,30 @@ public class ObservedProperty<T>(T initial)
         }
     } = initial;
 
+    public IDisposable KeepUpdated(Action<T> func)
+    {
+        func.Invoke(Value);
+        Changed += Handle;
+        return new UnsubscribeOnDispose(this, Handle);
+
+        void Handle(T _, T newValue)
+        {
+            func.Invoke(newValue);
+        }
+    }
+
     public static implicit operator T(ObservedProperty<T> obs) => obs.Value;
 
     public override string ToString()
     {
         return $"{nameof(ObservedProperty<>)} {{ {nameof(Value)} = {Value} }}";
+    }
+
+    private sealed class UnsubscribeOnDispose(ObservedProperty<T> obs, ValueChangedDelegate func) : IDisposable
+    {
+        public void Dispose()
+        {
+            obs.Changed -= func;
+        }
     }
 }
