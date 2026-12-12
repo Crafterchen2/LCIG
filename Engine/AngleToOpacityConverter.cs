@@ -3,7 +3,7 @@ using System.Windows.Data;
 
 namespace Engine;
 
-public sealed class AngleToOpacityConverter(double start = 20, double range = 30) : IValueConverter
+internal sealed class AngleToOpacityConverter(double start = 20, double range = 30) : IValueConverter
 {
     public object Convert(
         object? value,

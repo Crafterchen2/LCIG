@@ -105,11 +105,12 @@ public class Scene : Viewport3D
 
     public Visual3D? GetStandee(uint id) => _standees.GetValueOrDefault(id);
 
-    public void AnimateRotation(CamPosConfig config)
+    public void AnimateRotation(CamPosConfig config) => AnimateRotation(config.Pitch, config.Yaw);
+    public void AnimateRotation(double pitch, double yaw)
     {
         var d = TimeSpan.FromSeconds(1);
-        _pitRot.BeginAnimation(AxisAngleRotation3D.AngleProperty, new DoubleAnimation(config.Pitch, d));
-        _yawRot.BeginAnimation(AxisAngleRotation3D.AngleProperty, new DoubleAnimation(config.Yaw, d));
+        _pitRot.BeginAnimation(AxisAngleRotation3D.AngleProperty, new DoubleAnimation(pitch, d));
+        _yawRot.BeginAnimation(AxisAngleRotation3D.AngleProperty, new DoubleAnimation(yaw, d));
     }
 }
 

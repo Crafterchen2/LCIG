@@ -5,7 +5,7 @@ namespace Engine;
 
 internal static class GeometryFactory
 {
-    internal static MeshGeometry3D MakePlane(Vector3D widthAxis, Vector3D heightAxis, Point anchor, double normalOffset = 0)
+    public static MeshGeometry3D MakePlane(Vector3D widthAxis, Vector3D heightAxis, Point anchor, double normalOffset = 0)
     {
         var normal = Vector3D.CrossProduct(widthAxis, heightAxis);
         normal.Normalize();
@@ -25,9 +25,9 @@ internal static class GeometryFactory
         };
     }
 
-    internal static MeshGeometry3D MakeHorizontalPlane(Size size, double normalOffset = 0, Point? anchor = null) =>
+    public static MeshGeometry3D MakeHorizontalPlane(Size size, double normalOffset = 0, Point? anchor = null) =>
         MakePlane(new Vector3D(size.Width, 0, 0), new Vector3D(0, size.Height, 0), anchor ?? new Point(0.5, 0.5), normalOffset);
 
-    internal static MeshGeometry3D MakeStandingPlane(Size size, double normalOffset = 0, Point? anchor = null) =>
+    public static MeshGeometry3D MakeStandingPlane(Size size, double normalOffset = 0, Point? anchor = null) =>
         MakePlane(new Vector3D(size.Width, 0, 0), new Vector3D(0, 0, size.Height), anchor ?? new Point(0.5, 0), normalOffset);
 }

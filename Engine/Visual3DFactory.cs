@@ -5,7 +5,7 @@ namespace Engine;
 
 internal static class Visual3DFactory
 {
-    internal static Viewport2DVisual3D MakeFromVisual(Visual visual, MeshGeometry3D geometry)
+    public static Viewport2DVisual3D MakeFromVisual(Visual visual, MeshGeometry3D geometry)
     {
         var rv = new Viewport2DVisual3D();
         {

@@ -18,7 +18,7 @@ internal static class Program
     private static CellZoomView _zoom;
     
     [STAThread]
-    internal static void Main(string[] args)
+    private static void Main(string[] args)
     {
         var root = new DockPanel();
         {
@@ -82,7 +82,7 @@ internal static class Program
         return rv;
     }
 
-    internal static object ConstructMainElement()
+    private static object ConstructMainElement()
     {
         _scene = new Scene();
         {
@@ -129,7 +129,7 @@ internal static class Program
         return _scene;
     }
     
-    internal static Grid MakePlaneContent() // This is useful for now, should stay as a debug method.
+    private static Grid MakePlaneContent() // This is useful for now, should stay as a debug method.
     {
         var rv = new Grid();
         {
