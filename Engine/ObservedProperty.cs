@@ -5,12 +5,12 @@ public class ObservedProperty<T>
     public delegate void ValueChangedDelegate(T oldValue, T newValue);
     public event ValueChangedDelegate? Changed;
 
-    private readonly ObservedProperty<bool>? _lockProperty;
+    private readonly ObservedProperty<bool>? _lock;
 
     public ObservedProperty(T initial, ObservedProperty<bool>? lockProperty = null)
     {
         Value = initial;
-        _lockProperty = lockProperty;
+        _lock = lockProperty;
     }
 
     public ObservedProperty(T initial, bool alwaysLocked)
@@ -31,7 +31,8 @@ public class ObservedProperty<T>
         }
     }
 
-    public bool Locked => field || (_lockProperty?.Value ?? false);
+    // field == true && _lock is not null can never happen by design.
+    public bool Locked => field || (_lock?.Value ?? false);
 
     public IDisposable KeepUpdated(Action<T> func)
     {
@@ -44,6 +45,8 @@ public class ObservedProperty<T>
             func.Invoke(newValue);
         }
     }
+
+    public IDisposable LockedKeepUpdated(Action<bool> func) => _lock?.KeepUpdated(func) ?? new DummyDisposable();
 
     public static implicit operator T(ObservedProperty<T> obs) => obs.Value;
 
@@ -58,5 +61,10 @@ public class ObservedProperty<T>
         {
             obs.Changed -= func;
         }
+    }
+    
+    private sealed class DummyDisposable : IDisposable
+    {
+        public void Dispose() { }
     }
 }
