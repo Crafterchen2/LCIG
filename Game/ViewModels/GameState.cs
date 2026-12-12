@@ -2,6 +2,10 @@
 
 namespace Game.ViewModels;
 
+/// <summary>
+/// Holder of properties related to the current state of the program. This includes lifecycle management as well as the
+/// managing game related values.
+/// </summary>
 internal static class GameState
 {
     public static readonly ObservedProperty<Stage> CurrentStage = new(Stage.PreBoot);
@@ -33,27 +37,5 @@ internal static class GameState
         Shutdown,
         Crash,
         Off
-    }
-
-    extension(Stage s)
-    {
-        /// <summary>
-        /// State Machine. Represents the different stages of the entire Application.
-        /// </summary>
-        /// <returns>The next stage.</returns>
-        public Stage Next() => s switch
-        {
-            Stage.PreBoot => Stage.Booting,
-            Stage.Booting => Stage.Setup,
-            Stage.Setup => Stage.MainMenu,
-            Stage.MainMenu => Stage.Intro,
-            Stage.Intro => Stage.Maze,
-            Stage.Maze => Stage.Outro,
-            Stage.Outro => Stage.MainMenu,
-            Stage.Shutdown => Stage.Off,
-            Stage.Crash => Stage.Off,
-            Stage.Off => Stage.Off,
-            _ => Stage.Crash
-        };
     }
 }
