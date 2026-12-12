@@ -1,22 +1,37 @@
 ﻿namespace Engine;
 
-public class ObservedProperty<T>(T initial)
+public class ObservedProperty<T>
 {
     public delegate void ValueChangedDelegate(T oldValue, T newValue);
-
     public event ValueChangedDelegate? Changed;
+
+    private readonly ObservedProperty<bool>? _lockProperty;
+
+    public ObservedProperty(T initial, ObservedProperty<bool>? lockProperty = null)
+    {
+        Value = initial;
+        _lockProperty = lockProperty;
+    }
+
+    public ObservedProperty(T initial, bool alwaysLocked)
+    {
+        Value = initial;
+        Locked = alwaysLocked;
+    }
 
     public T Value
     {
         get;
         set
         {
-            if (Equals(field, value)) return;
+            if (Locked || Equals(field, value)) return;
             var old = field;
             field = value;
             Changed?.Invoke(old, field);
         }
-    } = initial;
+    }
+
+    public bool Locked => field || (_lockProperty?.Value ?? false);
 
     public IDisposable KeepUpdated(Action<T> func)
     {
