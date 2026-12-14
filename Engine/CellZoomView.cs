@@ -165,17 +165,17 @@ public class CellZoomView : Decorator
         _ => throw new ArgumentOutOfRangeException(nameof(dir), dir, null)
     };
 
-    private static Direction GetAngleFromDirection(double angle)
+    public static Direction GetAngleFromDirection(double angle)
     {
         angle %= 360;
         angle = angle < 0 ? 360 + angle : angle;
         return angle switch
         {
             double.NaN or double.PositiveInfinity or double.NegativeInfinity => throw new ArgumentException($"{nameof(angle)} must be finite.", nameof(angle)),
-            >= -45.0 and < 45.0 => Direction.North,
+            >= 315 or < 45.0 => Direction.North,
             >= 45.0 and < 135.0 => Direction.West,
             >= 135.0 and < 225.0 => Direction.South,
-            >= 225 or < -45 => Direction.East
+            >= 225 and < 315 => Direction.East
         };
     }
 }
