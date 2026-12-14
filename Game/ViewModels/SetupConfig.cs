@@ -8,11 +8,13 @@ namespace Game.ViewModels;
 /// </summary>
 internal static class SetupConfig
 {
-    public static readonly ObservedProperty<bool> Fullscreen = new(false);
+    public static readonly ObservedBoolProperty Fullscreen = new(false);
     public static readonly ObservedProperty<CamPos> CameraPosition = new(CamPos.BelowChat);
     public static readonly ObservedProperty<ChatPos> ChatPosition = new(ChatPos.Right);
-    public static readonly ObservedProperty<bool> UseIntegratedChat = new(true);
+    public static readonly ObservedBoolProperty UseIntegratedChat = new(true);
+    public static readonly ObservedProperty<MazeGenerator> MazeGenMethod = new(MazeGenerator.Hardcode, GameState.GameRunning);
     
     public enum CamPos { BelowChat, AboveChat, Collapsed }
     public enum ChatPos { Right, Left, Collapsed }
+    public enum MazeGenerator { Hardcode }
 }

@@ -14,7 +14,7 @@ internal class Settings : UserControl
             var r1 = new CheckBox();
             {
                 r1.Content = "Fullscreen";
-                r1.IsChecked = SetupConfig.Fullscreen;
+                r1.IsChecked = SetupConfig.Fullscreen.Value;
                 r1.Click += (_, _) => SetupConfig.Fullscreen.Value = r1.IsChecked ?? false;
             }
             root.Children.Add(r1);
@@ -39,7 +39,7 @@ internal class Settings : UserControl
             var r4 = new CheckBox();
             {
                 r4.Content = "Use Integrated Chat Display";
-                r4.IsChecked = SetupConfig.UseIntegratedChat;
+                r4.IsChecked = SetupConfig.UseIntegratedChat.Value;
                 r4.Click += (_, _) => SetupConfig.UseIntegratedChat.Value = r4.IsChecked ?? false;
             }
             root.Children.Add(r4);
