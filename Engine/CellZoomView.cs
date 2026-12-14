@@ -127,8 +127,8 @@ public class CellZoomView : Decorator
 
     public void AnimateShift(Direction direction)
     {
-        var targetAngle = GetDirectionFromAngle(direction);
-        var world = GetAngleFromDirection(targetAngle);
+        var targetAngle = GetAngleFromDirection(direction, Angle);
+        var world = GetDirectionFromAngle(targetAngle);
         AnimateShift((int)Row - world.TranslateVerticalDelta(1), (int)Column + world.TranslateHorizontalDelta(1), targetAngle);
     }
 
@@ -152,20 +152,20 @@ public class CellZoomView : Decorator
         return new Size(CellSize, CellSize);
     }
 
-    private double GetDirectionFromAngle(Direction dir) => dir switch
+    public static double GetAngleFromDirection(Direction dir, double currentAngle) => dir switch
     {
         Direction.North => 0,
         Direction.East => 270,
         Direction.South => 180,
         Direction.West => 90,
-        Direction.Forward => Angle,
-        Direction.Right => Angle - 90,
-        Direction.Backward => Angle - 180,
-        Direction.Left => Angle + 90,
+        Direction.Forward => currentAngle,
+        Direction.Right => currentAngle - 90,
+        Direction.Backward => currentAngle - 180,
+        Direction.Left => currentAngle + 90,
         _ => throw new ArgumentOutOfRangeException(nameof(dir), dir, null)
     };
 
-    public static Direction GetAngleFromDirection(double angle)
+    public static Direction GetDirectionFromAngle(double angle)
     {
         angle %= 360;
         angle = angle < 0 ? 360 + angle : angle;
