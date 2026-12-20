@@ -1,4 +1,8 @@
-﻿namespace Game.Controls.Maze;
+﻿using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using Engine;
+
+namespace Game.Controls.Maze;
 
 internal sealed class EncounterTile : Tile
 {
@@ -15,12 +19,18 @@ internal sealed class EncounterTile : Tile
         private set
         {
             field = value;
-            UpdateButtonVisibilities();
+            UpdateButtons();
         }
     } // TODO: Set this to true when Encounter won
 
-    protected override void OnEnter()
+    public EncounterTile(Direction direction) : base(direction)
+    {
+        Background = new ImageBrush(new BitmapImage(new Uri(@"F:\IdeaProjects\Rider\LCIG\Game\Assets\Rooms\Blank\Open.png")));
+    }
+
+    protected override void OnSpecial()
     {
         Console.WriteLine("TODO: Enter Encounter");
+        EncounterCleared = true;
     }
 }

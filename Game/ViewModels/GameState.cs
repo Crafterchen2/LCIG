@@ -11,25 +11,21 @@ internal static class GameState
 {
     public static readonly ObservedProperty<Stage> CurrentStage = new(Stage.PreBoot);
     public static readonly ObservedBoolProperty GameRunning = new(false);
-    public static readonly ObservedProperty<int> MazeX = new(0);
-    public static readonly ObservedProperty<int> MazeY = new(0);
-    
-    public static readonly ObservedProperty<int> MazeWidth;
-    public static readonly ObservedProperty<int> MazeHeight;
+    public static readonly ObservedProperty<MazeCoord> MazeXyd = new(new MazeCoord(0,2,Direction.North)); 
+
     public static readonly ObservedProperty<Tile[ /* MazeX */, /* MazeY */]> Maze;
 
     static GameState()
     {
-        const int w = 1;
-        const int h = 3;
-        var defMaze = new Tile[w, h];
-        defMaze[0, 0] = new EntryTile();
-        defMaze[0, 1] = new CorridorTile(CorridorTile.Block.Left, CorridorTile.Block.Right);
-        defMaze[0, 2] = new ExitTile();
+        var defMaze = new Tile[1, 3];
+        defMaze[0, 0] = new ExitTile();
+        defMaze[0, 1] = new CorridorTile(Direction.North, CorridorTile.Block.Left, CorridorTile.Block.Right);
+        defMaze[0, 2] = new EntryTile();
         Maze = new ObservedProperty<Tile[,]>(defMaze, GameRunning);
-        MazeWidth = new ObservedProperty<int>(w, GameRunning);
-        MazeHeight = new ObservedProperty<int>(h, GameRunning);
     }
+    
+    public static int MazeWidth => Maze.Value.GetLength(0);
+    public static int MazeHeight => Maze.Value.GetLength(1);
 
     public static string? CrashMsg
     {
@@ -59,4 +55,6 @@ internal static class GameState
         Crash,
         Off
     }
+
+    public record MazeCoord(int X, int Y, Direction D);
 }

@@ -34,14 +34,14 @@ public class Scene : Viewport3D
         set => _content.Transform = value;
     }
     
-    public Scene()
+    public Scene(double floorSize = 1.5, double fov = 120)
     {
         Camera = new PerspectiveCamera
         {
             Position = new Point3D(0, 0, 1),
             LookDirection = new Vector3D(0, 0, -1),
             UpDirection = new Vector3D(0, 1, 0),
-            FieldOfView = 120,
+            FieldOfView = fov,
             Transform = new Transform3DGroup
             {
                 Children = [new RotateTransform3D(_pitRot), new RotateTransform3D(_yawRot)]
@@ -49,7 +49,7 @@ public class Scene : Viewport3D
         };
         _content = new ModelVisual3D();
         {
-            _content.Children.Add(Visual3DFactory.MakeFromVisual(_floorControl, GeometryFactory.MakeHorizontalPlane(new Size(2,2))));
+            _content.Children.Add(Visual3DFactory.MakeFromVisual(_floorControl, GeometryFactory.MakeHorizontalPlane(new Size(floorSize,floorSize))));
         }
         Children.Add(_content);
     }
