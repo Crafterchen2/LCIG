@@ -1,4 +1,4 @@
-﻿using System.Windows.Media;
+﻿using System.Windows.Controls;
 using System.Windows.Media.Imaging;
 using Engine;
 
@@ -13,22 +13,23 @@ internal sealed class ActivatorTile : Tile
     public override bool CanEnter => true;
     public override bool HasSpecial => true;
 
-    public bool IsSwitchOn => _door.DoorOpen;
+    public bool DisplayInverted { get; }
+    public bool IsSwitchOn => DisplayInverted ^ _door.DoorOpen;
     
     private readonly DoorTile _door;
 
-    public ActivatorTile(Direction direction, bool forward, DoorTile door) : base(direction)
+    public ActivatorTile(Direction direction, bool forward, bool displayInverted, DoorTile door) : base(direction, forward ? Assets.Maze.Activator.Open : Assets.Maze.Activator.Closed)
     {
         CanWalkForward = forward;
+        DisplayInverted = displayInverted;
         _door = door;
         _door.RegisterSwitch();
-        Background = new ImageBrush(new BitmapImage(new Uri(CanWalkForward ? @"F:\IdeaProjects\Rider\LCIG\Game\Assets\Rooms\Blank\Open.png" : @"F:\IdeaProjects\Rider\LCIG\Game\Assets\Rooms\Blank\DeadEnd.png")));
     }
 
     protected override void OnSpecial() => FlipSwitch();
     public void FlipSwitch()
     {
         _door.DoorOpen = !_door.DoorOpen;
-        _door.UpdateButtons();
+        SpecialButtonContent = new Image { Source = (IsSwitchOn ? Assets.Maze.Activator.On : Assets.Maze.Activator.Off).GetData<BitmapImage>() };
     }
 }

@@ -1,6 +1,4 @@
-﻿using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using Engine;
+﻿using Engine;
 
 namespace Game.Controls.Maze;
 
@@ -12,15 +10,17 @@ internal sealed class BoosterTile : Tile
 
     public override bool CanEnter => true;
     public override bool HasSpecial => true;
+
+    public bool BoosterAvailable { get; private set; } = true;
     
-    public BoosterTile(Direction direction, bool forward) : base(direction)
+    public BoosterTile(Direction direction, bool forward) : base(direction, forward ? Assets.Maze.Booster.Open : Assets.Maze.Booster.Closed)
     {
         CanWalkForward = forward;
-        Background = new ImageBrush(new BitmapImage(new Uri(CanWalkForward ? @"F:\IdeaProjects\Rider\LCIG\Game\Assets\Rooms\Blank\Open.png" : @"F:\IdeaProjects\Rider\LCIG\Game\Assets\Rooms\Blank\DeadEnd.png")));
     }
 
     protected override void OnSpecial()
     {
+        BoosterAvailable = false;
         Console.WriteLine("TODO: Consume Booster");
     }
 }

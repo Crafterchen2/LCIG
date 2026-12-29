@@ -1,10 +1,8 @@
-﻿using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using Engine;
+﻿using Engine;
 
 namespace Game.Controls.Maze;
 
-internal sealed class BlockerTile : Tile
+internal sealed class BlockerTile() : Tile(Direction.North, Assets.Maze.Blocker)
 {
     public override bool CanWalkRight => false;
     public override bool CanWalkForward => false;
@@ -12,9 +10,4 @@ internal sealed class BlockerTile : Tile
     
     public override bool CanEnter => false;
     public override bool HasSpecial => false;
-
-    public BlockerTile() : base(Direction.North) 
-    {
-        Background = new ImageBrush(new BitmapImage(new Uri(@"F:\IdeaProjects\Rider\LCIG\Game\Assets\Rooms\Blocker.png")));
-    }
 }

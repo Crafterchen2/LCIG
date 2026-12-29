@@ -22,20 +22,14 @@ internal sealed class DoorTile : Tile
         set
         {
             field = value;
-            SpecialButtonContent = new Image
-            {
-                Source = new BitmapImage(new Uri(
-                    field
-                    ? @"F:\IdeaProjects\Rider\LCIG\Game\Assets\Sprites\Door\Open.png"
-                    : @"F:\IdeaProjects\Rider\LCIG\Game\Assets\Sprites\Door\Closed.png"))
-            };
+            SpecialButtonContent = new Image { Source = (field ? Assets.Maze.Door.Open : Assets.Maze.Door.Closed).GetData<BitmapImage>() };
+            UpdateButtons();
         }
     }
 
-    public DoorTile(Direction direction, bool doorOpen) : base(direction)
+    public DoorTile(Direction direction, bool doorOpen) : base(direction, Assets.Maze.Corridor.BFB)
     {
         DoorOpen = doorOpen;
-        Background = new ImageBrush(new BitmapImage(new Uri(@"F:\IdeaProjects\Rider\LCIG\Game\Assets\Corridors\BFB.png")));
     }
 
     public void RegisterSwitch() => HasSwitch = true;
