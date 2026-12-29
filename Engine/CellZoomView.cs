@@ -132,6 +132,13 @@ public class CellZoomView : Decorator
         AnimateShift((int)Row - world.TranslateVerticalDelta(1), (int)Column + world.TranslateHorizontalDelta(1), targetAngle);
     }
 
+    public void AnimateShift(int row, int column, Direction direction)
+    {
+        direction = Direction.Forward.AntiClockwise(direction.ClockwiseDelta(GetDirectionFromAngle(Angle)));
+        var targetAngle = GetAngleFromDirection(direction, Angle);
+        AnimateShift(row, column, targetAngle);
+    }
+
     public void AnimateShift(int row, int column, double angle)
     {
         var d = TimeSpan.FromSeconds(1);
