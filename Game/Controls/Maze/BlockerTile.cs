@@ -1,6 +1,8 @@
-﻿namespace Game.Controls.Maze;
+﻿using Engine;
 
-internal sealed class BlockerTile : Tile
+namespace Game.Controls.Maze;
+
+internal sealed class BlockerTile() : Tile(Direction.North, Assets.Maze.Blocker)
 {
     public override bool CanWalkRight => false;
     public override bool CanWalkForward => false;

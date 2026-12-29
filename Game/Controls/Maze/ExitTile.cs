@@ -1,6 +1,8 @@
-﻿namespace Game.Controls.Maze;
+﻿using Engine;
 
-internal sealed class ExitTile : Tile 
+namespace Game.Controls.Maze;
+
+internal sealed class ExitTile() : Tile(Direction.North, Assets.Maze.Exit)
 {
     public override bool CanWalkRight => false;
     public override bool CanWalkForward => false;

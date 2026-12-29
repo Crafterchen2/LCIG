@@ -1,6 +1,11 @@
-﻿namespace Game.Controls.Maze;
+﻿using System.Windows.Controls;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using Engine;
 
-internal sealed class DoorTile(bool doorOpen) : Tile
+namespace Game.Controls.Maze;
+
+internal sealed class DoorTile : Tile
 {
     public override bool CanWalkRight => false;
     public override bool CanWalkForward => DoorOpen;
@@ -11,7 +16,21 @@ internal sealed class DoorTile(bool doorOpen) : Tile
 
     public bool HasSwitch { get; private set; }
 
-    public bool DoorOpen { get; set; } = doorOpen;
+    public bool DoorOpen
+    {
+        get;
+        set
+        {
+            field = value;
+            SpecialButtonContent = new Image { Source = (field ? Assets.Maze.Door.Open : Assets.Maze.Door.Closed).GetData<BitmapImage>() };
+            UpdateButtons();
+        }
+    }
+
+    public DoorTile(Direction direction, bool doorOpen) : base(direction, Assets.Maze.Corridor.BFB)
+    {
+        DoorOpen = doorOpen;
+    }
 
     public void RegisterSwitch() => HasSwitch = true;
 }

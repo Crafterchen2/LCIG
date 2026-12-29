@@ -1,12 +1,18 @@
 ﻿using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using Game.ViewModels;
 
 namespace Game;
 
 internal class GameApp : Application
 {
+    private const string AssetRoot = @"Assets\";
+
     private readonly GameWindow _gameWindow = new();
-    
+
     public GameApp()
     {
         GameState.CurrentStage.Changed += StageChanged; // Register before setting to avoid missing changes

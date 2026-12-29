@@ -9,7 +9,15 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <Folder Include="Bindings\" />
+        <Resource Include="Assets\.InExe\**\*">
+            <Link>Fallbacks\%(RecursiveDir)%(Filename)%(Extension)</Link>
+        </Resource>
+    </ItemGroup>
+
+    <ItemGroup>
+        <Content Include="Assets\**" Exclude="Assets\.*;Assets\.*\**">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </Content>
     </ItemGroup>
 
     <ItemGroup>

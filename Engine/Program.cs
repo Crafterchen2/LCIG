@@ -43,12 +43,12 @@ internal static class Program
                 stack.Children.Add(MakeDebugButton("WalkRight", () => _zoom.AnimateShift(Direction.Right)));
                 stack.Children.Add(MakeDebugButton("WalkBackward", () => _zoom.AnimateShift(Direction.Backward)));
                 stack.Children.Add(MakeDebugButton("WalkLeft", () => _zoom.AnimateShift(Direction.Left)));
-                stack.Children.Add(MakeDebugButton("0x0d0", () => _zoom.AnimateShift(0,0,0)));
-                stack.Children.Add(MakeDebugButton("0x0d90", () => _zoom.AnimateShift(0,0,90)));
-                stack.Children.Add(MakeDebugButton("0x0d180", () => _zoom.AnimateShift(0,0,180)));
-                stack.Children.Add(MakeDebugButton("0x0d270", () => _zoom.AnimateShift(0,0,270)));
-                stack.Children.Add(MakeDebugButton("0x0d360", () => _zoom.AnimateShift(0,0,360)));
-                stack.Children.Add(MakeDebugButton("0x0d-90", () => _zoom.AnimateShift(0,0,-90)));
+                stack.Children.Add(MakeDebugButton("0x0d0", () => _zoom.AnimateShift(0,0,0.0)));
+                stack.Children.Add(MakeDebugButton("0x0d90", () => _zoom.AnimateShift(0,0,90.0)));
+                stack.Children.Add(MakeDebugButton("0x0d180", () => _zoom.AnimateShift(0,0,180.0)));
+                stack.Children.Add(MakeDebugButton("0x0d270", () => _zoom.AnimateShift(0,0,270.0)));
+                stack.Children.Add(MakeDebugButton("0x0d360", () => _zoom.AnimateShift(0,0,360.0)));
+                stack.Children.Add(MakeDebugButton("0x0d-90", () => _zoom.AnimateShift(0,0,-90.0)));
                 DockPanel.SetDock(stack, Dock.Right);
             }
             root.Children.Add(stack);

@@ -1,4 +1,6 @@
-﻿namespace Game.Controls.Maze;
+﻿using Engine;
+
+namespace Game.Controls.Maze;
 
 internal sealed class EncounterTile : Tile
 {
@@ -15,12 +17,18 @@ internal sealed class EncounterTile : Tile
         private set
         {
             field = value;
-            UpdateButtonVisibilities();
+            UpdateButtons();
         }
     } // TODO: Set this to true when Encounter won
 
-    protected override void OnEnter()
+    public EncounterTile(Direction direction) : base(direction, Assets.Maze.Encounter.Tile)
+    {
+        
+    }
+
+    protected override void OnSpecial()
     {
         Console.WriteLine("TODO: Enter Encounter");
+        EncounterCleared = true; // TODO: Set true only if encounter won
     }
 }

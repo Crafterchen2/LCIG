@@ -92,6 +92,80 @@ public static class DirectionExtension
             _ => throw new ArgumentOutOfRangeException()
         };
 
+        [Pure] public int ClockwiseDelta(Direction relativeTo) => d switch
+        {
+            Direction.North or Direction.Forward => relativeTo switch
+            {
+                Direction.North or Direction.Forward => 0,
+                Direction.East or Direction.Right => 1,
+                Direction.South or Direction.Backward => 2,
+                Direction.West or Direction.Left => -1,
+                _ => throw new ArgumentOutOfRangeException(nameof(relativeTo))
+            },
+            Direction.East or Direction.Right => relativeTo switch
+            {
+                Direction.North or Direction.Forward => -1,
+                Direction.East or Direction.Right => 0,
+                Direction.South or Direction.Backward => 1,
+                Direction.West or Direction.Left => 2,
+                _ => throw new ArgumentOutOfRangeException(nameof(relativeTo))
+            },
+            Direction.South or Direction.Backward => relativeTo switch
+            {
+                Direction.North or Direction.Forward => 2,
+                Direction.East or Direction.Right => -1,
+                Direction.South or Direction.Backward => 0,
+                Direction.West or Direction.Left => 1,
+                _ => throw new ArgumentOutOfRangeException(nameof(relativeTo))
+            },
+            Direction.West or Direction.Left => relativeTo switch
+            {
+                Direction.North or Direction.Forward => 1,
+                Direction.East or Direction.Right => 2,
+                Direction.South or Direction.Backward => -1,
+                Direction.West or Direction.Left => 0,
+                _ => throw new ArgumentOutOfRangeException(nameof(relativeTo))
+            },
+            _ => throw new ArgumentOutOfRangeException()
+        };
+
+        [Pure] public int AntiClockwiseDelta(Direction relativeTo) => d switch
+        {
+            Direction.North or Direction.Forward => relativeTo switch
+            {
+                Direction.North or Direction.Forward => 0,
+                Direction.East or Direction.Right => -1,
+                Direction.South or Direction.Backward => 2,
+                Direction.West or Direction.Left => 1,
+                _ => throw new ArgumentOutOfRangeException(nameof(relativeTo))
+            },
+            Direction.East or Direction.Right => relativeTo switch
+            {
+                Direction.North or Direction.Forward => 1,
+                Direction.East or Direction.Right => 0,
+                Direction.South or Direction.Backward => -1,
+                Direction.West or Direction.Left => 2,
+                _ => throw new ArgumentOutOfRangeException(nameof(relativeTo))
+            },
+            Direction.South or Direction.Backward => relativeTo switch
+            {
+                Direction.North or Direction.Forward => 2,
+                Direction.East or Direction.Right => 1,
+                Direction.South or Direction.Backward => 0,
+                Direction.West or Direction.Left => -1,
+                _ => throw new ArgumentOutOfRangeException(nameof(relativeTo))
+            },
+            Direction.West or Direction.Left => relativeTo switch
+            {
+                Direction.North or Direction.Forward => -1,
+                Direction.East or Direction.Right => 2,
+                Direction.South or Direction.Backward => 1,
+                Direction.West or Direction.Left => 0,
+                _ => throw new ArgumentOutOfRangeException(nameof(relativeTo))
+            },
+            _ => throw new ArgumentOutOfRangeException()
+        };
+
         [Pure] public T TranslateHorizontalDelta<T>(T delta) where T : ISignedNumber<T> => d switch
         {
             Direction.North or Direction.South or Direction.Forward or Direction.Backward => T.Zero,
