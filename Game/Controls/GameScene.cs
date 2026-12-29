@@ -16,7 +16,7 @@ internal class GameScene : Scene
     public GameScene()
     {
         GameState.Maze.KeepUpdated(MazeChanged);
-        GameState.MazeXyd.KeepUpdated(xyd => _zoom.AnimateShift(xyd.Y, xyd.X, CellZoomView.GetAngleFromDirection(xyd.D, 0)));
+        GameState.MazeXyd.KeepUpdated(xyd => _zoom.AnimateShift(xyd.Y, xyd.X, xyd.D));
         Floor = new Decorator
         {
             Child = _zoom,
